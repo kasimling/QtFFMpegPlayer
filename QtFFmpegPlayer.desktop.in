@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=@PROJECT_VERSION@
+Name=QtFFmpegPlayer
+Comment=Qt6 + FFmpeg 视频播放器
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/QtFFmpegPlayer
+Icon=QtFFmpegPlayer
+Terminal=false
+Type=Application
+Categories=Video;Player;Multimedia;
+StartupNotify=true

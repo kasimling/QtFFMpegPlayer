@@ -43,7 +43,28 @@ target_link_libraries(QtFFmpegPlayer PRIVATE
     ${SWSCALE_LIBRARIES}
 )
 
-set_target_properties(QtFFmpegPlayer PROPERTIES
-    WIN32_EXECUTABLE TRUE
-    MACOSX_BUNDLE TRUE
+# 配置安装目标
+include(GNUInstallDirs)
+
+# 安装程序到 bin 目录
+install(TARGETS QtFFmpegPlayer
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    COMPONENT applications
 )
+
+# 对于 Linux 系统，创建快捷方式
+if(UNIX AND NOT APPLE)
+    # 安装桌面文件
+    set(DESKTOP_FILE "${CMAKE_CURRENT_BINARY_DIR}/QtFFmpegPlayer.desktop")
+    configure_file(QtFFmpegPlayer.desktop.in ${DESKTOP_FILE} @ONLY)
+    install(FILES ${DESKTOP_FILE}
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+        COMPONENT applications
+    )
+
+    # 安装图标
+    install(FILES QtFFmpegPlayer.png
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/64x64/apps
+        COMPONENT applications
+    )
+endif()
